@@ -12,6 +12,10 @@ object PenyimpananLaporan {
     private val _daftar = MutableStateFlow(contoh)
     val daftar: StateFlow<List<Laporan>> = _daftar.asStateFlow()
 
+    fun ganti(baru: List<Laporan>) {
+        _daftar.value = baru
+    }
+
     fun tambah(judul: String, lokasi: String) = _daftar.update { lama ->
         lama + Laporan(lama.size + 1, judul, lokasi, null)
     }
