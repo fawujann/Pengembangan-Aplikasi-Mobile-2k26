@@ -10,7 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
-import id.ac.itera.laporkampus.ui.TigaGayaState
+import id.ac.itera.laporkampus.ui.FormLaporan
 
 val contoh = listOf(
     Laporan(1, "Proyektor mati", "GKU 1 R201", null),
@@ -26,6 +26,6 @@ val banyak = List(200) { i ->
 @Preview
 fun App() = MaterialTheme {
     Box(Modifier.safeContentPadding().padding(16.dp)) {
-        TigaGayaState()
+        FormLaporan()
     }
 }

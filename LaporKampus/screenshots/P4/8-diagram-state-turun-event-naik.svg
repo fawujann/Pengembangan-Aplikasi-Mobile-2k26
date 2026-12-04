@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="1100" height="700" font-family="Segoe UI, Roboto, Arial, sans-serif">
+  <defs>
+    <marker id="kepalaTurun" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#B8912F"/>
+    </marker>
+    <marker id="kepalaNaik" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D32F2F"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="700" fill="#FBF8F1"/>
+
+  <text x="550" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#3B2F12">State turun, event naik — FormLaporan</text>
+  <line x1="330" y1="70" x2="370" y2="70" stroke="#B8912F" stroke-width="3" marker-end="url(#kepalaTurun)"/>
+  <text x="380" y="75" font-size="15" fill="#3B2F12">state turun (value)</text>
+  <line x1="560" y1="70" x2="600" y2="70" stroke="#D32F2F" stroke-width="3" marker-end="url(#kepalaNaik)"/>
+  <text x="610" y="75" font-size="15" fill="#3B2F12">event naik (onValueChange / onClick)</text>
+
+  <rect x="35" y="100" width="1030" height="130" rx="14" fill="#FFFFFF" stroke="#C8A84B" stroke-width="2.5"/>
+  <text x="550" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#3B2F12">FormLaporan — satu-satunya pemilik state</text>
+  <text x="550" y="162" text-anchor="middle" font-size="15" font-family="Consolas, monospace" fill="#3B2F12">var judul by rememberSaveable { mutableStateOf("") }</text>
+  <text x="550" y="186" text-anchor="middle" font-size="15" font-family="Consolas, monospace" fill="#3B2F12">var lokasi by rememberSaveable { mutableStateOf("") }</text>
+  <text x="550" y="210" text-anchor="middle" font-size="15" font-family="Consolas, monospace" fill="#3B2F12">var deskripsi by rememberSaveable { mutableStateOf("") }</text>
+
+  <g font-size="12">
+    <line x1="100" y1="232" x2="100" y2="392" stroke="#B8912F" stroke-width="3" marker-end="url(#kepalaTurun)"/>
+    <text x="94" y="318" text-anchor="end" fill="#8A6D1F">judul</text>
+    <line x1="160" y1="398" x2="160" y2="238" stroke="#D32F2F" stroke-width="3" marker-end="url(#kepalaNaik)"/>
+    <text x="166" y="318" fill="#B71C1C">onValueChange</text>
+
+    <line x1="310" y1="232" x2="310" y2="392" stroke="#B8912F" stroke-width="3" marker-end="url(#kepalaTurun)"/>
+    <text x="304" y="318" text-anchor="end" fill="#8A6D1F">lokasi</text>
+    <line x1="370" y1="398" x2="370" y2="238" stroke="#D32F2F" stroke-width="3" marker-end="url(#kepalaNaik)"/>
+    <text x="376" y="318" fill="#B71C1C">onValueChange</text>
+
+    <line x1="520" y1="232" x2="520" y2="392" stroke="#B8912F" stroke-width="3" marker-end="url(#kepalaTurun)"/>
+    <text x="514" y="318" text-anchor="end" fill="#8A6D1F">deskripsi</text>
+    <line x1="580" y1="398" x2="580" y2="238" stroke="#D32F2F" stroke-width="3" marker-end="url(#kepalaNaik)"/>
+    <text x="586" y="318" fill="#B71C1C">onValueChange</text>
+
+    <line x1="760" y1="232" x2="760" y2="392" stroke="#B8912F" stroke-width="3" marker-end="url(#kepalaTurun)"/>
+    <text x="754" y="318" text-anchor="end" fill="#8A6D1F">judul, lokasi</text>
+
+    <line x1="970" y1="398" x2="970" y2="238" stroke="#D32F2F" stroke-width="3" marker-end="url(#kepalaNaik)"/>
+    <text x="964" y="310" text-anchor="end" fill="#B71C1C">onClick:</text>
+    <text x="964" y="326" text-anchor="end" font-family="Consolas, monospace" fill="#B71C1C">semua = ""</text>
+  </g>
+
+  <g>
+    <rect x="35" y="400" width="190" height="104" rx="12" fill="#FFFFFF" stroke="#C8A84B" stroke-width="2"/>
+    <text x="130" y="430" text-anchor="middle" font-size="16" font-weight="700" fill="#3B2F12">KolomTeks</text>
+    <text x="130" y="452" text-anchor="middle" font-size="15" fill="#3B2F12">"Judul"</text>
+    <text x="130" y="476" text-anchor="middle" font-size="12" fill="#6B5E3C">stateless</text>
+    <text x="130" y="494" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#3B2F12">value = judul</text>
+
+    <rect x="245" y="400" width="190" height="104" rx="12" fill="#FFFFFF" stroke="#C8A84B" stroke-width="2"/>
+    <text x="340" y="430" text-anchor="middle" font-size="16" font-weight="700" fill="#3B2F12">KolomTeks</text>
+    <text x="340" y="452" text-anchor="middle" font-size="15" fill="#3B2F12">"Lokasi"</text>
+    <text x="340" y="476" text-anchor="middle" font-size="12" fill="#6B5E3C">stateless</text>
+    <text x="340" y="494" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#3B2F12">value = lokasi</text>
+
+    <rect x="455" y="400" width="190" height="104" rx="12" fill="#FFFFFF" stroke="#C8A84B" stroke-width="2"/>
+    <text x="550" y="430" text-anchor="middle" font-size="16" font-weight="700" fill="#3B2F12">KolomTeks</text>
+    <text x="550" y="452" text-anchor="middle" font-size="15" fill="#3B2F12">"Deskripsi"</text>
+    <text x="550" y="476" text-anchor="middle" font-size="12" fill="#6B5E3C">stateless</text>
+    <text x="550" y="494" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#3B2F12">value = deskripsi</text>
+
+    <rect x="665" y="400" width="190" height="104" rx="12" fill="#FFFFFF" stroke="#C8A84B" stroke-width="2"/>
+    <text x="760" y="430" text-anchor="middle" font-size="16" font-weight="700" fill="#3B2F12">Text</text>
+    <text x="760" y="452" text-anchor="middle" font-size="15" fill="#3B2F12">Pratinjau</text>
+    <text x="760" y="476" text-anchor="middle" font-size="12" fill="#6B5E3C">hanya membaca</text>
+    <text x="760" y="494" text-anchor="middle" font-size="13" font-family="Consolas, monospace" fill="#3B2F12">$judul di $lokasi</text>
+
+    <rect x="875" y="400" width="190" height="104" rx="12" fill="#FFFFFF" stroke="#C8A84B" stroke-width="2"/>
+    <rect x="895" y="420" width="150" height="40" rx="20" fill="#6750A4"/>
+    <text x="970" y="446" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Kosongkan</text>
+    <text x="970" y="486" text-anchor="middle" font-size="12" fill="#6B5E3C">hanya mengirim event</text>
+  </g>
+
+  <rect x="35" y="540" width="1030" height="136" rx="12" fill="#F5EBCB"/>
+  <text x="60" y="570" font-size="16" font-weight="700" fill="#3B2F12">Satu putaran saat pengguna mengetik "AC" di kolom Judul:</text>
+  <text x="60" y="598" font-size="15" fill="#3B2F12">1. Pengguna mengetik di KolomTeks "Judul".   2. KolomTeks memanggil onValueChange("AC") — event naik.</text>
+  <text x="60" y="624" font-size="15" fill="#3B2F12">3. FormLaporan menjalankan judul = "AC".   4. judul turun lagi sebagai value ke KolomTeks dan Pratinjau — state turun.</text>
+  <text x="60" y="654" font-size="15" fill="#3B2F12">KolomTeks tidak pernah mengubah judul sendiri. Tombol Kosongkan juga hanya mengirim event; yang mengosongkan tetap FormLaporan.</text>
+</svg>
