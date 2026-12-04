@@ -11,12 +11,12 @@ fun LaporanDto.keLaporan(): Laporan = Laporan(
     status = if (completed) StatusLaporan.Selesai("Sudah ditangani") else StatusLaporan.Baru
 )
 
-class SumberLaporanJaringan(private val api: LaporanApi = LaporanApi()) {
+class SumberLaporanJaringan(private val api: LaporanApi = LaporanApi()) : PengirimLaporan {
     suspend fun semua(): List<Laporan> = api.semua().map { it.keLaporan() }
 
     suspend fun ambil(id: Int): Laporan = api.ambil(id).keLaporan()
 
-    suspend fun kirim(judul: String, lokasi: String): String = try {
+    override suspend fun kirim(judul: String, lokasi: String): String = try {
         api.kirim(LaporanBaruDto(userId = 1, title = "$judul - $lokasi"))
         "Laporan terkirim"
     } catch (e: Exception) {

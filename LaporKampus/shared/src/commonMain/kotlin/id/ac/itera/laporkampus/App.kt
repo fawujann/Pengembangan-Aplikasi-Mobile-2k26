@@ -23,6 +23,7 @@ import androidx.navigation.toRoute
 import id.ac.itera.laporkampus.ai.AsistenGemini
 import id.ac.itera.laporkampus.ai.buatClientGemini
 import id.ac.itera.laporkampus.data.DriverFactory
+import id.ac.itera.laporkampus.data.PenyimpanDrafDb
 import id.ac.itera.laporkampus.data.SumberLaporanOffline
 import id.ac.itera.laporkampus.db.LaporKampusDb
 import id.ac.itera.laporkampus.model.Laporan
@@ -105,7 +106,7 @@ fun LaporKampusApp(
             composable<RuteForm> {
                 FormLaporanScreen(
                     selesai = { nav.popBackStack() },
-                    vm = viewModel { FormLaporanViewModel(q = db.drafQueries) },
+                    vm = viewModel { FormLaporanViewModel(draf = PenyimpanDrafDb(db.drafQueries)) },
                     slotFoto = slotFoto
                 )
             }
