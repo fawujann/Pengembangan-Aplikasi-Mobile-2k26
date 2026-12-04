@@ -1,16 +1,25 @@
 package id.ac.itera.laporkampus
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import id.ac.itera.laporkampus.data.PenyimpananLaporan
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
-import id.ac.itera.laporkampus.ui.FormLaporan
+import id.ac.itera.laporkampus.ui.DaftarLaporan
+import id.ac.itera.laporkampus.ui.FormLaporanScreen
 
 val contoh = listOf(
     Laporan(1, "Proyektor mati", "GKU 1 R201", null),
@@ -25,7 +34,12 @@ val banyak = List(200) { i ->
 @Composable
 @Preview
 fun App() = MaterialTheme {
-    Box(Modifier.safeContentPadding().padding(16.dp)) {
-        FormLaporan()
+    var diForm by remember { mutableStateOf(false) }
+    val daftar by PenyimpananLaporan.daftar.collectAsState()
+    Column(Modifier.safeContentPadding()) {
+        Button(onClick = { diForm = !diForm }, modifier = Modifier.padding(horizontal = 16.dp)) {
+            Text(if (diForm) "Lihat daftar" else "Lapor")
+        }
+        if (diForm) FormLaporanScreen() else DaftarLaporan(daftar, onPilih = { })
     }
 }
