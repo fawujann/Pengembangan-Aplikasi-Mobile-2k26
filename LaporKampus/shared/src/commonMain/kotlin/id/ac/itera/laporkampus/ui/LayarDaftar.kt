@@ -1,18 +1,21 @@
 package id.ac.itera.laporkampus.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -21,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
 
@@ -48,9 +50,10 @@ fun LayarDaftar(semua: List<Laporan>) {
 fun LayarDaftar(
     bukaDetail: (Int) -> Unit,
     bukaForm: () -> Unit,
-    vm: DaftarViewModel = viewModel { DaftarViewModel() }
+    vm: DaftarViewModel
 ) {
-    val state by vm.uiState.collectAsState()
+    val laporan by vm.laporan.collectAsState()
+    val pesan by vm.pesan.collectAsState()
     Scaffold(
         floatingActionButton = {
             FloatingActionButton(onClick = bukaForm) {
@@ -58,18 +61,23 @@ fun LayarDaftar(
             }
         }
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-            when (val s = state) {
-                DaftarUiState.Memuat -> CircularProgressIndicator()
-                is DaftarUiState.Berhasil -> DaftarLaporan(s.daftar, onPilih = { bukaDetail(it.id) })
-                is DaftarUiState.Gagal -> Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            pesan?.let { teks ->
+                Row(
+                    Modifier.fillMaxWidth().background(Color(0xFFF6EDCF)).padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(s.pesan)
-                    Button(onClick = vm::muat) { Text("Coba lagi") }
+                    Text(teks, Modifier.weight(1f))
+                    TextButton(onClick = vm::segarkan) { Text("Coba lagi") }
                 }
-                DaftarUiState.Kosong -> Text("Belum ada laporan", color = Color.Gray)
+            }
+            if (laporan.isEmpty()) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    if (pesan == null) CircularProgressIndicator()
+                    else Text("Belum ada laporan", color = Color.Gray)
+                }
+            } else {
+                DaftarLaporan(laporan, onPilih = { bukaDetail(it.id) })
             }
         }
     }

@@ -2,7 +2,7 @@ package id.ac.itera.laporkampus.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import id.ac.itera.laporkampus.data.PenyimpananLaporan
+import id.ac.itera.laporkampus.data.SumberLaporanOffline
 import id.ac.itera.laporkampus.model.Laporan
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -15,10 +15,9 @@ sealed class DetailUiState {
     data object TidakDitemukan : DetailUiState()
 }
 
-class DetailViewModel(id: Int) : ViewModel() {
-    val uiState: StateFlow<DetailUiState> = PenyimpananLaporan.daftar
-        .map { semua ->
-            val laporan = semua.find { it.id == id }
+class DetailViewModel(id: Int, sumber: SumberLaporanOffline) : ViewModel() {
+    val uiState: StateFlow<DetailUiState> = sumber.pantau(id)
+        .map { laporan ->
             if (laporan == null) DetailUiState.TidakDitemukan
             else DetailUiState.Ada(laporan)
         }
