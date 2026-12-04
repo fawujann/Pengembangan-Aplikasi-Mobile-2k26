@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import id.ac.itera.laporkampus.data.DriverFactory
+import id.ac.itera.laporkampus.ui.FotoBukti
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -15,7 +16,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App(DriverFactory(applicationContext))
+            App(DriverFactory(applicationContext), slotFoto = { FotoBukti() })
         }
     }
 }

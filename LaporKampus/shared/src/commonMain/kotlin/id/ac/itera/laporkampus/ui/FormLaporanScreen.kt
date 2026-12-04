@@ -16,7 +16,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun FormLaporanScreen(
     selesai: () -> Unit,
-    vm: FormLaporanViewModel
+    vm: FormLaporanViewModel,
+    slotFoto: @Composable () -> Unit = {}
 ) {
     val state by vm.uiState.collectAsState()
     LaunchedEffect(state.pesan) {
@@ -28,6 +29,7 @@ fun FormLaporanScreen(
             Text(it, color = MaterialTheme.colorScheme.error)
         }
         KolomTeks("Lokasi", state.lokasi, vm::ubahLokasi)
+        slotFoto()
         Button(onClick = vm::kirim, enabled = state.bisaKirim) {
             Text(if (state.sedangMengirim) "Mengirim" else "Kirim")
         }

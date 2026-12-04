@@ -50,12 +50,18 @@ val banyak = List(200) { i ->
 }
 
 @Composable
-fun App(driverFactory: DriverFactory) = MaterialTheme {
-    LaporKampusApp(driverFactory)
+fun App(
+    driverFactory: DriverFactory,
+    slotFoto: @Composable () -> Unit = {}
+) = MaterialTheme {
+    LaporKampusApp(driverFactory, slotFoto)
 }
 
 @Composable
-fun LaporKampusApp(driverFactory: DriverFactory) {
+fun LaporKampusApp(
+    driverFactory: DriverFactory,
+    slotFoto: @Composable () -> Unit = {}
+) {
     val db = remember { LaporKampusDb(driverFactory.createDriver()) }
     val sumber = remember { SumberLaporanOffline(db) }
     val nav = rememberNavController()
@@ -93,7 +99,8 @@ fun LaporKampusApp(driverFactory: DriverFactory) {
             composable<RuteForm> {
                 FormLaporanScreen(
                     selesai = { nav.popBackStack() },
-                    vm = viewModel { FormLaporanViewModel(q = db.drafQueries) }
+                    vm = viewModel { FormLaporanViewModel(q = db.drafQueries) },
+                    slotFoto = slotFoto
                 )
             }
             composable<RuteAsisten> { Text("Asisten AI, diisi di Modul 9") }
