@@ -10,10 +10,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import io.ktor.client.plugins.ResponseException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.io.IOException
 
 // Hands-on 2: Repository Pattern & Loading State
 // Bungkus fetchUsers() (dari Handson1KtorClient.kt) di balik sebuah Repository,
@@ -29,10 +31,16 @@ class UserRepository {
     suspend fun getUsers(): List<RemoteUser> = fetchUsers()
 }
 
-sealed class UiState {
-    data object Loading : UiState()
-    data class Success(val users: List<RemoteUser>) : UiState()
-    data class Error(val message: String) : UiState()
+sealed interface UiState {
+    data object Loading : UiState
+    data class Success(val users: List<RemoteUser>) : UiState
+    data class Error(val message: String) : UiState
+}
+
+fun pesanUntuk(e: Throwable): String = when (e) {
+    is ResponseException -> "Server menjawab dengan kode ${e.response.status.value}"
+    is IOException -> "Tidak ada koneksi internet"
+    else -> "Terjadi kesalahan, coba lagi"
 }
 
 class UserListStateHolder(
@@ -53,7 +61,7 @@ class UserListStateHolder(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            UiState.Error(e.message ?: "Terjadi kesalahan")
+            UiState.Error(pesanUntuk(e))
         }
     }
 }
