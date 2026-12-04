@@ -20,6 +20,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.toRoute
+import id.ac.itera.laporkampus.ai.AsistenGemini
+import id.ac.itera.laporkampus.ai.buatClientGemini
 import id.ac.itera.laporkampus.data.DriverFactory
 import id.ac.itera.laporkampus.data.SumberLaporanOffline
 import id.ac.itera.laporkampus.db.LaporKampusDb
@@ -32,10 +34,12 @@ import id.ac.itera.laporkampus.nav.RuteForm
 import id.ac.itera.laporkampus.nav.RuteProfil
 import id.ac.itera.laporkampus.nav.TAB
 import id.ac.itera.laporkampus.nav.pindahTab
+import id.ac.itera.laporkampus.ui.AsistenViewModel
 import id.ac.itera.laporkampus.ui.DaftarViewModel
 import id.ac.itera.laporkampus.ui.DetailViewModel
 import id.ac.itera.laporkampus.ui.FormLaporanViewModel
 import id.ac.itera.laporkampus.ui.FormLaporanScreen
+import id.ac.itera.laporkampus.ui.LayarAsisten
 import id.ac.itera.laporkampus.ui.LayarDaftar
 import id.ac.itera.laporkampus.ui.LayarDetail
 
@@ -52,15 +56,17 @@ val banyak = List(200) { i ->
 @Composable
 fun App(
     driverFactory: DriverFactory,
-    slotFoto: @Composable () -> Unit = {}
+    slotFoto: @Composable () -> Unit = {},
+    kunciGemini: String = ""
 ) = MaterialTheme {
-    LaporKampusApp(driverFactory, slotFoto)
+    LaporKampusApp(driverFactory, slotFoto, kunciGemini)
 }
 
 @Composable
 fun LaporKampusApp(
     driverFactory: DriverFactory,
-    slotFoto: @Composable () -> Unit = {}
+    slotFoto: @Composable () -> Unit = {},
+    kunciGemini: String = ""
 ) {
     val db = remember { LaporKampusDb(driverFactory.createDriver()) }
     val sumber = remember { SumberLaporanOffline(db) }
@@ -103,7 +109,16 @@ fun LaporKampusApp(
                     slotFoto = slotFoto
                 )
             }
-            composable<RuteAsisten> { Text("Asisten AI, diisi di Modul 9") }
+            composable<RuteAsisten> {
+                LayarAsisten(
+                    vm = viewModel { AsistenViewModel(AsistenGemini(buatClientGemini(), kunciGemini)) },
+                    onPakai = { saran ->
+                        val lokasi = if (saran.gedung == "Tidak disebut") "" else saran.gedung
+                        db.drafQueries.simpanDraf("${saran.kategori}, urgensi ${saran.urgensi}", lokasi)
+                        nav.navigate(RuteForm)
+                    }
+                )
+            }
             composable<RuteProfil> { Text("Profil") }
         }
     }

@@ -16,7 +16,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App(DriverFactory(applicationContext), slotFoto = { FotoBukti() })
+            App(
+                DriverFactory(applicationContext),
+                slotFoto = { FotoBukti() },
+                kunciGemini = BuildConfig.GEMINI_API_KEY
+            )
         }
     }
 }
