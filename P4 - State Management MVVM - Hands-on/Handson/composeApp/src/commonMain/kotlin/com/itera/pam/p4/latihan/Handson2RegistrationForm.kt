@@ -27,12 +27,8 @@ import androidx.compose.ui.unit.dp
 
 // Stateless TextField component
 @Composable
-fun LabeledTextField(
-    label: String,
-    value: String,
-    onValueChange: (String) -> Unit
-) {
-    // TODO: Implement dengan OutlinedTextField(value = value, onValueChange = onValueChange, label = { Text(label) })
+fun LabeledTextField(label: String, value: String, onValueChange: (String) -> Unit) {
+    OutlinedTextField(value = value, onValueChange = onValueChange, label = { Text(label) })
 }
 
 // Parent yang menyimpan state
@@ -40,16 +36,10 @@ fun LabeledTextField(
 fun Handson2Screen() {
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
-
     Column(modifier = Modifier.padding(16.dp)) {
         Text("Latihan 2: Form dengan State Hoisting")
-
-        LabeledTextField(
-            label = "Name",
-            value = name,
-            onValueChange = { name = it }
-        )
-        // TODO: Tambahkan email field pakai LabeledTextField yang sama, hoisted ke `email`
-        // TODO: Tampilkan preview data, misal: Text("Hello, $name! Email: $email")
+        LabeledTextField(label = "Name", value = name, onValueChange = { name = it })
+        LabeledTextField(label = "Email", value = email, onValueChange = { email = it })
+        Text("Hello, $name! Email: $email")
     }
 }
