@@ -1,25 +1,22 @@
 package id.ac.itera.laporkampus
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import id.ac.itera.laporkampus.data.PenyimpananLaporan
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
-import id.ac.itera.laporkampus.ui.DaftarLaporan
+import id.ac.itera.laporkampus.nav.RuteBeranda
+import id.ac.itera.laporkampus.nav.RuteDetail
+import id.ac.itera.laporkampus.nav.RuteForm
 import id.ac.itera.laporkampus.ui.FormLaporanScreen
+import id.ac.itera.laporkampus.ui.LayarDaftar
+import id.ac.itera.laporkampus.ui.LayarDetail
 
 val contoh = listOf(
     Laporan(1, "Proyektor mati", "GKU 1 R201", null),
@@ -34,12 +31,29 @@ val banyak = List(200) { i ->
 @Composable
 @Preview
 fun App() = MaterialTheme {
-    var diForm by remember { mutableStateOf(false) }
-    val daftar by PenyimpananLaporan.daftar.collectAsState()
-    Column(Modifier.safeContentPadding()) {
-        Button(onClick = { diForm = !diForm }, modifier = Modifier.padding(horizontal = 16.dp)) {
-            Text(if (diForm) "Lihat daftar" else "Lapor")
+    LaporKampusApp()
+}
+
+@Composable
+fun LaporKampusApp() {
+    val nav = rememberNavController()
+    NavHost(
+        navController = nav,
+        startDestination = RuteBeranda,
+        modifier = Modifier.safeContentPadding()
+    ) {
+        composable<RuteBeranda> {
+            LayarDaftar(
+                bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
+                bukaForm = { nav.navigate(RuteForm) }
+            )
         }
-        if (diForm) FormLaporanScreen() else DaftarLaporan(daftar, onPilih = { })
+        composable<RuteDetail> { entry ->
+            val rute: RuteDetail = entry.toRoute()
+            LayarDetail(id = rute.id, kembali = { nav.popBackStack() })
+        }
+        composable<RuteForm> {
+            FormLaporanScreen(selesai = { nav.popBackStack() })
+        }
     }
 }
