@@ -9,7 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color // BUKAN java.awt.Color
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.ac.itera.laporkampus.model.StatusLaporan
@@ -30,7 +30,6 @@ fun LabelStatus(status: StatusLaporan) {
         StatusLaporan.Baru -> "Baru" to Color(0xFFE6E2D6)
         is StatusLaporan.Diproses -> "Diproses" to Color(0xFFF6EDCF)
         is StatusLaporan.Selesai -> "Selesai" to Color(0xFFDCEFD6)
-        // Tambahan: StatusLaporan punya Ditolak sejak P2.2, tanpa cabang ini `when` tidak exhaustive
         is StatusLaporan.Ditolak -> "Ditolak" to Color(0xFFF4D6D6)
     }
     Text(

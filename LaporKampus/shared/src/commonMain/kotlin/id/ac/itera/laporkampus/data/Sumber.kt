@@ -19,13 +19,8 @@ class SumberLaporanPalsu : Sumber<Laporan> {
         return contohLaporan(id)
     }
 
-    /**
-     * Memancarkan laporan yang SAMA dengan tiga status berurutan.
-     * Laporan tidak diubah di tempat (semua properti val): setiap status baru
-     * dibuat sebagai salinan lewat copy(status = ...), laporan awal tetap utuh.
-     */
     override fun pantau(id: Int): Flow<Laporan> = flow {
-        val laporan = contohLaporan(id) // status default: Baru
+        val laporan = contohLaporan(id)
         emit(laporan)
         delay(1500)
         emit(laporan.copy(status = StatusLaporan.Diproses("Pak Joko")))

@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import id.ac.itera.laporkampus.model.Laporan
 
-/** Versi modul: LazyColumn hanya menggambar kartu yang terlihat, lalu memakai ulang tempatnya. */
 @Composable
 fun DaftarLaporan(
     semua: List<Laporan>,
@@ -29,10 +28,6 @@ fun DaftarLaporan(
     }
 }
 
-/**
- * Pembanding: Column + forEach menggambar SEMUA kartu sekaligus, termasuk yang tidak terlihat.
- * Column juga tidak bisa digulir tanpa verticalScroll(rememberScrollState()).
- */
 @Composable
 fun DaftarLaporanColumn(
     semua: List<Laporan>,

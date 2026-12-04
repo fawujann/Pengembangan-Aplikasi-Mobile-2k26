@@ -17,12 +17,6 @@ val banyak = List(200) { i ->
     Laporan(i, "Laporan ke-$i", "GKU ${i % 3 + 1}", null)
 }
 
-/*
- * Perbandingan 200 laporan (desktop, satu kali jalan, waktu bisa sedikit berbeda):
- *   DaftarLaporan (LazyColumn)               : 6 dari 200 kartu digambar, frame pertama 365 ms
- *   DaftarLaporanColumn (Column + forEach)   : 200 dari 200 kartu digambar, frame pertama 627 ms
- * Tampilan di layar sama (±6 kartu terlihat), tetapi Column menggambar semua kartu sekaligus.
- */
 @Composable
 @Preview
 fun App() = MaterialTheme {

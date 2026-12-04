@@ -11,16 +11,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color // BUKAN java.awt.Color
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import id.ac.itera.laporkampus.model.Laporan
 
 @Composable
 fun KartuLaporan(
-    laporan: Laporan,          // wajib diisi
-    ringkas: Boolean = false,  // punya nilai bawaan
-    onKlik: () -> Unit = {}    // dipanggil saat diketuk
+    laporan: Laporan,
+    ringkas: Boolean = false,
+    onKlik: () -> Unit = {}
 ) {
     Card(
         modifier = Modifier.fillMaxWidth().clickable { onKlik() },
@@ -39,18 +39,13 @@ fun KartuLaporan(
     }
 }
 
-/** Sementara: membuka detail baru dibahas di Modul 5, untuk sekarang cukup dicetak. */
 fun bukaDetail(id: Int) {
     println("Buka detail laporan #$id")
 }
 
-/** Tiga cara memakai satu komponen KartuLaporan yang sama. */
 @Composable
 fun TigaCaraKartu(laporan: Laporan) {
-    // 1. Hanya parameter wajib: ringkas = false, onKlik = {} (bawaan)
     KartuLaporan(laporan)
-    // 2. Ganti satu nilai bawaan dengan argumen bernama: lokasi disembunyikan
     KartuLaporan(laporan, ringkas = true)
-    // 3. Kirim lambda: KartuLaporan hanya memanggil onKlik, pemanggil yang memutuskan aksinya
     KartuLaporan(laporan, onKlik = { bukaDetail(laporan.id) })
 }

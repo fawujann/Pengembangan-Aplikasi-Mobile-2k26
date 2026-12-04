@@ -12,12 +12,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-/**
- * Tiga level penekanan tombol Material 3:
- * - Button         -> aksi utama (paling menonjol, berwarna penuh)
- * - OutlinedButton -> aksi sekunder (hanya garis tepi)
- * - TextButton     -> aksi ringan/tersier (hanya teks)
- */
 @Composable
 fun TombolAksi(
     onKirim: () -> Unit = {},

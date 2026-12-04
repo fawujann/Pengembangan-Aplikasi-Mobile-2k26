@@ -6,11 +6,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
 class UlangiTest {
-
     @Test
     fun lambdaDiLuarKurung() {
         val hasil = mutableListOf<String>()
-        ulangi(3) { hasil += "Laporan ke-$it" }      // `it` = nomor putaran
+        ulangi(3) { hasil += "Laporan ke-$it" }
         hasil.forEach { println("[ulangi] $it") }
         assertEquals(listOf("Laporan ke-1", "Laporan ke-2", "Laporan ke-3"), hasil)
     }
@@ -18,7 +17,7 @@ class UlangiTest {
     @Test
     fun lambdaDisimpanDiVariabel() {
         var total = 0
-        val tambahkan: (Int) -> Unit = { nomor -> total += nomor }  // fungsi sebagai nilai
+        val tambahkan: (Int) -> Unit = { nomor -> total += nomor }
         val jumlahPutaran = ulangi(4, tambahkan)
         println("[ulangi] 1+2+3+4 = $total dalam $jumlahPutaran putaran")
         assertEquals(10, total)
