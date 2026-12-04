@@ -9,6 +9,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -17,6 +18,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.toRoute
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
@@ -27,6 +29,7 @@ import id.ac.itera.laporkampus.nav.RuteForm
 import id.ac.itera.laporkampus.nav.RuteProfil
 import id.ac.itera.laporkampus.nav.TAB
 import id.ac.itera.laporkampus.nav.pindahTab
+import id.ac.itera.laporkampus.ui.DetailViewModel
 import id.ac.itera.laporkampus.ui.FormLaporanScreen
 import id.ac.itera.laporkampus.ui.LayarDaftar
 import id.ac.itera.laporkampus.ui.LayarDetail
@@ -75,8 +78,10 @@ fun LaporKampusApp() {
                 )
             }
             composable<RuteDetail> { entry ->
-                val rute: RuteDetail = entry.toRoute()
-                LayarDetail(id = rute.id, kembali = { nav.popBackStack() })
+                val id = entry.toRoute<RuteDetail>().id
+                val vm = viewModel { DetailViewModel(id) }
+                val state by vm.uiState.collectAsState()
+                LayarDetail(state, kembali = { nav.popBackStack() })
             }
             composable<RuteForm> {
                 FormLaporanScreen(selesai = { nav.popBackStack() })
